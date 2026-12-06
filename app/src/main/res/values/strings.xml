@@ -1,3 +1,30 @@
 <resources>
     <string name="app_name">MesDevoirs</string>
+    <string name="splash_slogan">Ne ratez plus aucun devoir</string>
+
+    <!-- Accueil -->
+    <string name="title_matieres">Mes matières</string>
+    <string name="liste_vide_matieres">Aucune matière pour l\'instant.\nAppuyez sur + pour en ajouter une.</string>
+    <string name="stats_matiere">%1$d/%2$d faits – %3$d %%</string>
+    <string name="desc_ajouter">Ajouter</string>
+    <string name="desc_reglages">Réglages</string>
+
+    <!-- Formulaire matière -->
+    <string name="title_nouvelle_matiere">Nouvelle matière</string>
+    <string name="title_modifier_matiere">Modifier la matière</string>
+    <string name="hint_nom_matiere">Nom de la matière *</string>
+    <string name="hint_enseignant">Nom de l\'enseignant</string>
+    <string name="hint_email">E-mail de l\'enseignant</string>
+    <string name="btn_enregistrer">Enregistrer</string>
+    <string name="btn_supprimer">Supprimer</string>
+    <string name="btn_annuler">Annuler</string>
+    <string name="err_nom_vide">Le nom est obligatoire</string>
+    <string name="err_email_invalide">Adresse e-mail invalide</string>
+
+    <!-- Messages -->
+    <string name="msg_matiere_ajoutee">Matière ajoutée</string>
+    <string name="msg_matiere_modifiee">Matière modifiée</string>
+    <string name="msg_matiere_supprimee">Matière supprimée</string>
+    <string name="confirm_suppr_titre">Supprimer la matière ?</string>
+    <string name="confirm_suppr_msg">Tous les devoirs de cette matière seront aussi supprimés.</string>
 </resources>

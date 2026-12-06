@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">MesDevoirs</string>
+    <string name="splash_slogan">Never miss homework again</string>
+
+    <string name="title_matieres">My subjects</string>
+    <string name="liste_vide_matieres">No subjects yet.\nTap + to add one.</string>
+    <string name="stats_matiere">%1$d/%2$d done – %3$d %%</string>
+    <string name="desc_ajouter">Add</string>
+    <string name="desc_reglages">Settings</string>
+
+    <string name="title_nouvelle_matiere">New subject</string>
+    <string name="title_modifier_matiere">Edit subject</string>
+    <string name="hint_nom_matiere">Subject name *</string>
+    <string name="hint_enseignant">Teacher name</string>
+    <string name="hint_email">Teacher e-mail</string>
+    <string name="btn_enregistrer">Save</string>
+    <string name="btn_supprimer">Delete</string>
+    <string name="btn_annuler">Cancel</string>
+    <string name="err_nom_vide">Name is required</string>
+    <string name="err_email_invalide">Invalid e-mail address</string>
+
+    <string name="msg_matiere_ajoutee">Subject added</string>
+    <string name="msg_matiere_modifiee">Subject updated</string>
+    <string name="msg_matiere_supprimee">Subject deleted</string>
+    <string name="confirm_suppr_titre">Delete this subject?</string>
+    <string name="confirm_suppr_msg">All homework of this subject will also be deleted.</string>
+</resources>

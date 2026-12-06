@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="primaire">#1F4E79</color>
+    <color name="primaire_clair">#DAE8FC</color>
+    <color name="accent">#ED7D31</color>
+    <color name="rouge_retard">#C00000</color>
+    <color name="orange_urgent">#ED7D31</color>
+    <color name="vert_fait">#2E7D32</color>
+    <color name="gris_texte">#666666</color>
 </resources>

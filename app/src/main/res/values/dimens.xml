@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="marge_ecran">16dp</dimen>
+    <dimen name="marge_petite">8dp</dimen>
+    <dimen name="zone_tactile_min">48dp</dimen>
+    <dimen name="texte_titre">20sp</dimen>
+    <dimen name="texte_normal">16sp</dimen>
+    <dimen name="texte_petit">14sp</dimen>
+    <dimen name="texte_splash">34sp</dimen>
+    <dimen name="logo_splash">120dp</dimen>
+    <dimen name="carte_rayon">12dp</dimen>
+</resources>
