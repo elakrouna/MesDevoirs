@@ -22,9 +22,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Accueil : liste des matières (ouvert uniquement par le Splash) -->
+        <!-- Accueil : liste des matières -->
         <activity
             android:name=".ui.MainActivity"
+            android:exported="false" />
+
+        <!-- Formulaire matière -->
+        <activity
+            android:name=".ui.MatiereFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
