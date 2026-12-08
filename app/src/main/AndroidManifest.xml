@@ -33,6 +33,17 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Devoirs d'une matière -->
+        <activity
+            android:name=".ui.DevoirsActivity"
+            android:exported="false" />
+
+        <!-- Formulaire devoir -->
+        <activity
+            android:name=".ui.DevoirFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

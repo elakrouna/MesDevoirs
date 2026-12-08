@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Évite que le contenu passe sous la barre d'état et la barre de navigation
+        // Évite que le contenu passe sous les barres système
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
@@ -45,26 +45,28 @@ public class MainActivity extends AppCompatActivity
         binding.recyclerMatieres.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerMatieres.setAdapter(adapter);
 
-        // ViewModel : survit à la rotation ; LiveData : mise à jour automatique
+        // ViewModel (survit à la rotation) + LiveData (mise à jour automatique)
         MatiereViewModel viewModel = new ViewModelProvider(this).get(MatiereViewModel.class);
         viewModel.getMatieres().observe(this, liste -> {
             adapter.submitList(liste);
-            // État vide : message si aucune matière
             binding.textVide.setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);
         });
 
-        // Bouton + : ouvrir le formulaire en mode AJOUT (sans extra)
+        // Bouton + : formulaire en mode AJOUT
         binding.fabAjouter.setOnClickListener(v ->
                 startActivity(new Intent(this, MatiereFormActivity.class)));
     }
 
-    /** Clic simple : ouvrira la liste des devoirs (Sprint 2). */
+    /** Clic simple : ouvrir les devoirs de la matière (Intent explicite + 2 extras). */
     @Override
     public void onMatiereClick(MatiereAvecStats item) {
-        // Sprint 2 : ouvrir DevoirsActivity avec l'id de la matière
+        Intent intent = new Intent(this, DevoirsActivity.class);
+        intent.putExtra(DevoirsActivity.EXTRA_MATIERE_ID, item.matiere.getId());
+        intent.putExtra(DevoirsActivity.EXTRA_MATIERE_NOM, item.matiere.getNom());
+        startActivity(intent);
     }
 
-    /** Clic long : ouvrir le formulaire en mode MODIFICATION (Intent explicite + extra). */
+    /** Clic long : formulaire en mode MODIFICATION (Intent explicite + extra). */
     @Override
     public void onMatiereLongClick(MatiereAvecStats item) {
         Intent intent = new Intent(this, MatiereFormActivity.class);

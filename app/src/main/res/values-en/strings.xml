@@ -24,4 +24,48 @@
     <string name="msg_matiere_supprimee">Subject deleted</string>
     <string name="confirm_suppr_titre">Delete this subject?</string>
     <string name="confirm_suppr_msg">All homework of this subject will also be deleted.</string>
+    <!-- ===== Homework ===== -->
+    <string name="liste_vide_devoirs">No homework for this subject.\nTap + to add one.</string>
+    <string name="etat_en_retard">%d days late</string>
+    <string name="etat_aujourdhui">Due today!</string>
+    <string name="etat_demain">Due tomorrow</string>
+    <string name="etat_jours_restants">In %d days</string>
+    <string name="etat_fait">Done ✓</string>
+    <string name="date_limite">Due on %s</string>
+    <string name="desc_calendrier">Add to calendar</string>
+    <string name="desc_partager">Share</string>
+    <string name="desc_email">E-mail the teacher</string>
+    <string name="desc_fait">Mark as done</string>
+
+    <!-- ===== Homework form ===== -->
+    <string name="title_nouveau_devoir">New homework</string>
+    <string name="title_modifier_devoir">Edit homework</string>
+    <string name="hint_titre_devoir">Homework title *</string>
+    <string name="hint_description">Description</string>
+    <string name="btn_choisir_date">Choose the due date *</string>
+    <string name="err_titre_vide">Title is required</string>
+    <string name="err_date_manquante">Please choose a due date</string>
+    <string name="msg_devoir_ajoute">Homework added</string>
+    <string name="msg_devoir_modifie">Homework updated</string>
+    <string name="msg_devoir_supprime">Homework deleted</string>
+    <string name="confirm_suppr_devoir">Delete this homework?</string>
+
+    <!-- ===== Implicit intents ===== -->
+    <string name="partage_choix">Share via</string>
+    <string name="partage_texte">Homework: %1$s\nSubject: %2$s\nDue on: %3$s</string>
+    <string name="email_sujet">Question about homework – %s</string>
+    <string name="err_pas_app_calendrier">No calendar app found</string>
+    <string name="err_pas_app_partage">No app available to share</string>
+    <string name="err_pas_app_email">No e-mail app found</string>
+    <string name="err_pas_email_enseignant">No e-mail address for this teacher</string>
+
+    <!-- ===== Settings ===== -->
+    <string name="title_reglages">Settings</string>
+    <string name="pref_theme_sombre">Dark theme</string>
+    <string name="pref_tri">Sort homework</string>
+    <string name="pref_tri_date">By due date</string>
+    <string name="pref_tri_titre">By title</string>
+    <string name="pref_nom">Your first name</string>
+    <string name="bonjour_nom">Hello %s!</string>
+    <string name="msg_reglages_enregistres">Settings saved</string>
 </resources>
