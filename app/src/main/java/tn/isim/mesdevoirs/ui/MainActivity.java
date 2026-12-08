@@ -2,9 +2,12 @@ package tn.isim.mesdevoirs.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -15,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import tn.isim.mesdevoirs.R;
 import tn.isim.mesdevoirs.data.entity.MatiereAvecStats;
 import tn.isim.mesdevoirs.databinding.ActivityMainBinding;
+import tn.isim.mesdevoirs.util.PrefsManager;
 import tn.isim.mesdevoirs.viewmodel.MatiereViewModel;
 
 /** Écran d'accueil : liste des matières avec leur avancement. */
@@ -49,6 +53,7 @@ public class MainActivity extends AppCompatActivity
         MatiereViewModel viewModel = new ViewModelProvider(this).get(MatiereViewModel.class);
         viewModel.getMatieres().observe(this, liste -> {
             adapter.submitList(liste);
+            // État vide : message si aucune matière
             binding.textVide.setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);
         });
 
@@ -56,6 +61,19 @@ public class MainActivity extends AppCompatActivity
         binding.fabAjouter.setOnClickListener(v ->
                 startActivity(new Intent(this, MatiereFormActivity.class)));
     }
+
+    /** Affiche "Bonjour <prénom>" sous le titre (réglage mémorisé dans SharedPreferences). */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        String nom = new PrefsManager(this).getNom();
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setSubtitle(
+                    nom.isEmpty() ? null : getString(R.string.bonjour_nom, nom));
+        }
+    }
+
+    // ----- Clics remontés par l'adaptateur -----
 
     /** Clic simple : ouvrir les devoirs de la matière (Intent explicite + 2 extras). */
     @Override
@@ -72,5 +90,22 @@ public class MainActivity extends AppCompatActivity
         Intent intent = new Intent(this, MatiereFormActivity.class);
         intent.putExtra(MatiereFormActivity.EXTRA_MATIERE_ID, item.matiere.getId());
         startActivity(intent);
+    }
+
+    // ----- Menu : bouton Réglages -----
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_reglages) {
+            startActivity(new Intent(this, SettingsActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

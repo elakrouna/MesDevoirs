@@ -8,9 +8,10 @@ import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
 
 import tn.isim.mesdevoirs.databinding.ActivitySplashBinding;
+import tn.isim.mesdevoirs.util.PrefsManager;
 
 /**
- * Écran de démarrage : affiché 2 secondes puis ouvre l'accueil.
+ * Écran de démarrage : applique le thème enregistré, s'affiche 2 secondes puis ouvre l'accueil.
  * finish() empêche de revenir au Splash avec le bouton Retour.
  */
 public class SplashActivity extends AppCompatActivity {
@@ -27,8 +28,10 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Applique le thème enregistré (clair ou sombre) dès le démarrage
+        PrefsManager.appliquerTheme(new PrefsManager(this).isThemeSombre());
+
         super.onCreate(savedInstanceState);
-        // ViewBinding : classe générée automatiquement depuis activity_splash.xml
         ActivitySplashBinding binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
